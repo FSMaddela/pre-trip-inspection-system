@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Coca-Cola | Pre-Trip Vehicle Inspection</title>
+
+
+    <style>
+        :root {
+            --coke-red: #F40009;
+            --coke-dark-red: #C90008;
+            --coke-light-red: #FFF1F1;
+            --coke-pale: #FFF8F8;
+            --text: #171717;
+            --muted: #666;
+            --line: #E2E2E2;
+            --page: #F4F4F4;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+            background: var(--page);
+            color: var(--text);
+        }
+
+        /* Coca-Cola style top header */
+        .top-bar {
+            margin: 0 -20px 28px;
+            padding: 22px 28px 24px;
+            background: var(--coke-red);
+            color: white;
+            border-bottom: 6px solid #B90007;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .top-bar h1 {
+            margin: 0 0 4px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 28px;
+            font-style: italic;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .top-bar p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .container {
+            background: var(--white);
+            padding: 34px;
+            border-radius: 12px;
+            border: 1px solid #E5E5E5;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+        }
+
+        .container > h1 {
+            margin: 0 0 5px;
+            font-size: 30px;
+            color: var(--coke-red);
+            letter-spacing: -0.5px;
+        }
+
+        .container > p {
+            margin: 0 0 24px;
+            color: var(--muted);
+        }
+
+        h2 {
+            margin: 28px 0 18px;
+            padding: 0 0 10px;
+            border-bottom: 2px solid var(--coke-red);
+            color: #222;
+            font-size: 22px;
+        }
+
+        h2:first-of-type {
+            margin-top: 24px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 13px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #CFCFCF;
+            border-radius: 6px;
+            background: white;
+            color: var(--text);
+            font-size: 15px;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--coke-red);
+            box-shadow: 0 0 0 3px rgba(244, 0, 9, 0.12);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .inspection-item {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .inspection-item:first-of-type {
+            border-top: 1px solid var(--line);
+        }
+
+        .inspection-item h3 {
+            margin: 0 0 15px;
+            font-size: 17px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border: 1px solid #D5D5D5;
+            border-radius: 6px;
+            background: #FAFAFA;
+            font-weight: normal;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .radio-group label:hover {
+            border-color: var(--coke-red);
+            background: var(--coke-pale);
+        }
+
+        .radio-group input[type="radio"] {
+            accent-color: var(--coke-red);
+        }
+
+        .guidance-button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 0;
+            width: auto;
+            background: none;
+            border: none;
+            color: var(--coke-red);
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .guidance-button:hover {
+            text-decoration: underline;
+        }
+
+        .guidance {
+            display: none;
+            margin-top: 10px;
+            padding: 13px 15px;
+            background: #F8F8F8;
+            border-left: 4px solid var(--coke-red);
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .guidance ul {
+            margin-top: 5px;
+            margin-bottom: 5px;
+            padding-left: 20px;
+        }
+
+        .defect-box {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            background: var(--coke-light-red);
+            border: 1px solid #F2A4A7;
+            border-left: 4px solid var(--coke-red);
+            border-radius: 6px;
+        }
+
+        .defect-box strong {
+            color: var(--coke-dark-red);
+        }
+
+        button.submit-button {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background: var(--coke-red);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 24px;
+            box-shadow: 0 3px 8px rgba(244, 0, 9, 0.22);
+            transition: background 0.15s, transform 0.1s;
+        }
+
+        button.submit-button:hover {
+            background: var(--coke-dark-red);
+        }
+
+        button.submit-button:active {
+            transform: translateY(1px);
+        }
+
+        .warning {
+            padding: 13px 15px;
+            background: var(--coke-light-red);
+            color: #8E0005;
+            border: 1px solid #F1B1B4;
+            border-left: 4px solid var(--coke-red);
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            margin-top: 8px;
+            padding: 10px;
+            border: 1px dashed #CFCFCF;
+            border-radius: 6px;
+            background: white;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 0 10px 25px;
+            }
+
+            .top-bar {
+                margin-left: -10px;
+                margin-right: -10px;
+                padding: 18px 18px 20px;
+            }
+
+            .top-bar h1 {
+                font-size: 24px;
+            }
+
+            .container {
+                padding: 22px 18px;
+                border-radius: 8px;
+            }
+
+            .container > h1 {
+                font-size: 25px;
+            }
+
+            .radio-group {
+                gap: 7px;
+            }
+
+            .radio-group label {
+                padding: 7px 9px;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="top-bar">
+    <h1>COCA-COLA</h1>
+    <p>Fleet Pre-Trip Vehicle Inspection System</p>
+</div>
+
+<div class="container">
+
+
+    <h1>
+        Pre-Trip Vehicle Inspection
+    </h1>
+
+
+    <p>
+        Digital Pre-Trip Inspection
+    </p>
+
+
+    <div class="warning">
+
+        Complete all checklist items
+        before submitting.
+
+    </div>
+
+
+    <form
+        method="POST"
+        action="/"
+        enctype="multipart/form-data"
+    >
+
+
+        <!-- =============================================
+             VEHICLE INFORMATION
+             ============================================= -->
+
+        <h2>
+            Vehicle Information
+        </h2>
+
+
+        <div class="field">
+
+            <label for="plate">
+                Plate Number
+            </label>
+
+            <input
+    type="text"
+    id="plate"
+    name="plate"
+    list="plate-options"
+    autocomplete="off"
+    placeholder="Type or select plate number"
+    required
+>
+<datalist id="plate-options">
+    <option value="NTO339">
+    <option value="PSQ254">
+    <option value="PIT686">
+    <option value="PIT767">
+</datalist>
+
+        </div>
+
+
+        <div class="field">
+
+            <label for="driver">
+                Driver Name
+            </label>
+
+            <input
+                type="text"
+                id="driver"
+                name="driver"
+                required
+            >
+
+        </div>
+
+
+        <div class="field">
+
+            <label for="odometer">
+                Odometer Reading
+            </label>
+
+            <input
+                type="number"
+                id="odometer"
+                name="odometer"
+                required
+            >
+
+        </div>
+
+
+        <!-- =============================================
+             CHECKLIST
+             ============================================= -->
+
+        <h2>
+            Inspection Checklist
+        </h2>
+
+
+        {% for item in checklist %}
+
+        <div
+            class="inspection-item"
+            data-index="{{ loop.index0 }}"
+        >
+
+
+            <h3>
+                {{ loop.index }}. {{ item }}
+            </h3>
+
+
+            <div class="radio-group">
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="item_{{ loop.index0 }}"
+                        value="OK"
+                        required
+                    >
+
+                    ✓ OK
+
+                </label>
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="item_{{ loop.index0 }}"
+                        value="Defective"
+                    >
+
+                    ✕ Defective
+
+                </label>
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="item_{{ loop.index0 }}"
+                        value="N/A"
+                    >
+
+                    N/A
+
+                </label>
+
+
+            </div>
+
+
+            <!-- =========================================
+                 GUIDANCE
+                 ========================================= -->
+
+            <button
+                type="button"
+                class="guidance-button"
+            >
+
+                ⓘ What to check?
+
+            </button>
+
+
+            <div class="guidance">
+
+                {% if item == "Belts" %}
+
+                    <ul>
+                        <li>Check for cracks, fraying, or excessive wear.</li>
+                        <li>Check that belts are properly tensioned.</li>
+                        <li>Look for signs of damage or looseness.</li>
+                    </ul>
+
+
+                {% elif item == "Battery" %}
+
+                    <ul>
+                        <li>Check for visible damage or corrosion.</li>
+                        <li>Ensure battery connections are secure.</li>
+                        <li>Check for signs of leakage.</li>
+                    </ul>
+
+
+                {% elif item == "Brakes" %}
+
+                    <ul>
+                        <li>Check brake operation.</li>
+                        <li>Look for visible leaks or damage.</li>
+                        <li>Check for unusual noises or abnormalities.</li>
+                    </ul>
+
+
+                {% elif item == "Body & Cab" %}
+
+                    <ul>
+                        <li>Check for visible damage.</li>
+                        <li>Check doors, mirrors, and other body components.</li>
+                        <li>Make sure doors and latches operate properly.</li>
+                    </ul>
+
+
+                {% elif item == "License" %}
+
+                    <ul>
+                        <li>Check that the plate is present and readable.</li>
+                        <li>Check that it is securely mounted.</li>
+                    </ul>
+
+
+                {% elif item == "Lights" %}
+
+                    <ul>
+                        <li>Check headlights and tail lights.</li>
+                        <li>Check brake, signal, and hazard lights.</li>
+                        <li>Look for damaged lenses.</li>
+                    </ul>
+
+
+                {% elif item == "Oil, Engine" %}
+
+                    <ul>
+                        <li>Check engine oil level.</li>
+                        <li>Look for signs of leakage.</li>
+                        <li>Check for unusual engine conditions.</li>
+                    </ul>
+
+
+                {% elif item == "OR / CR" %}
+
+                    <ul>
+                        <li>Ensure required vehicle documents are present.</li>
+                        <li>Check that documents are current and legible.</li>
+                    </ul>
+
+
+                {% elif item == "Water" %}
+
+                    <ul>
+                        <li>Check coolant/water level as applicable.</li>
+                        <li>Look for leaks around the cooling system.</li>
+                    </ul>
+
+
+                {% elif item == "Wheels" %}
+
+                    <ul>
+                        <li>Check wheels for visible damage.</li>
+                        <li>Check that wheel components appear secure.</li>
+                        <li>Look for abnormal wear.</li>
+                    </ul>
+
+
+                {% elif item == "Windshield (Glass)" %}
+
+                    <ul>
+                        <li>Check for cracks or significant damage.</li>
+                        <li>Ensure visibility is not obstructed.</li>
+                    </ul>
+
+
+                {% elif item == "Fuel" %}
+
+                    <ul>
+                        <li>Check fuel level.</li>
+                        <li>Look for signs of leakage.</li>
+                    </ul>
+
+
+                {% elif item == "Fluids" %}
+
+                    <ul>
+                        <li>Check relevant fluid levels.</li>
+                        <li>Look for visible leaks.</li>
+                    </ul>
+
+
+                {% elif item == "Accessories (Upkeep)" %}
+
+                    <ul>
+                        <li>Check required vehicle accessories.</li>
+                        <li>Check for missing or damaged equipment.</li>
+                    </ul>
+
+
+                {% elif item == "Air (Brakes)" %}
+
+                    <ul>
+                        <li>Check the air brake system.</li>
+                        <li>Look for abnormal pressure or leakage.</li>
+                    </ul>
+
+
+                {% elif item == "Clutch" %}
+
+                    <ul>
+                        <li>Check clutch operation.</li>
+                        <li>Look for unusual noises or abnormal resistance.</li>
+                    </ul>
+
+
+                {% elif item == "Cleanliness" %}
+
+                    <ul>
+                        <li>Check that the vehicle is reasonably clean.</li>
+                        <li>Ensure dirt or debris does not obstruct operation or visibility.</li>
+                    </ul>
+
+
+                {% elif item == "Camera (Dashcam)" %}
+
+                    <ul>
+                        <li>Check that the dashcam is present.</li>
+                        <li>Check that it powers on and appears operational.</li>
+                    </ul>
+
+
+                {% elif item == "Cargo Area" %}
+
+                    <ul>
+                        <li>Check the cargo area for damage or debris.</li>
+                        <li>Ensure cargo area doors and restraints operate properly.</li>
+                    </ul>
+
+
+                {% elif item == "Transmission" %}
+
+                    <ul>
+                        <li>Check transmission operation.</li>
+                        <li>Look for leaks or unusual conditions.</li>
+                    </ul>
+
+
+                {% elif item == "Tire Chock" %}
+
+                    <ul>
+                        <li>Check that the tire chock is present.</li>
+                        <li>Check that it is in usable condition.</li>
+                    </ul>
+
+
+                {% elif item == "Tools" %}
+
+                    <ul>
+                        <li>Check that required tools are present.</li>
+                        <li>Check that tools are usable and not damaged.</li>
+                    </ul>
+
+
+                {% elif item == "Tarpaulin" %}
+
+                    <ul>
+                        <li>Check for tears or damage.</li>
+                        <li>Check that it is properly secured.</li>
+                    </ul>
+
+
+                {% elif item == "Starling" %}
+
+                    <ul>
+                        <li>Check that the required equipment is present.</li>
+                        <li>Check for visible damage or abnormal condition.</li>
+                    </ul>
+
+
+                {% elif item == "Speed limiter" %}
+
+                    <ul>
+                        <li>Check that the speed-limiting system is operational.</li>
+                        <li>Report any suspected malfunction.</li>
+                    </ul>
+
+
+                {% elif item == "Stickers" %}
+
+                    <ul>
+                        <li>Check that required vehicle stickers are present.</li>
+                        <li>Check that they are visible and legible.</li>
+                    </ul>
+
+
+                {% elif item == "Steering" %}
+
+                    <ul>
+                        <li>Check steering operation.</li>
+                        <li>Look for unusual looseness or abnormal movement.</li>
+                    </ul>
+
+
+                {% elif item == "Step board" %}
+
+                    <ul>
+                        <li>Check that the step board is secure.</li>
+                        <li>Look for cracks, damage, or excessive wear.</li>
+                    </ul>
+
+
+                {% elif item == "Seat Belts" %}
+
+                    <ul>
+                        <li>Check that seat belts latch properly.</li>
+                        <li>Check belts for visible damage or fraying.</li>
+                    </ul>
+
+
+                {% else %}
+
+                    <p>
+                        Check the item for visible damage,
+                        abnormal condition, or improper operation.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- =========================================
+                 DEFECT INFORMATION
+                 ========================================= -->
+
+            <div class="defect-box">
+
+                <strong>
+                    Defect Information
+                </strong>
+
+
+                <br>
+                <br>
+
+
+                <label>
+                    Description
+                </label>
+
+                <textarea
+                    name="defect_description_{{ loop.index0 }}"
+                    rows="3"
+                    placeholder="Describe the defect..."
+                ></textarea>
+
+
+                <br>
+                <br>
+
+
+                <label>
+                    Severity
+                </label>
+
+                <select
+                    name="defect_severity_{{ loop.index0 }}"
+                >
+
+                    <option value="Minor">
+                        Minor
+                    </option>
+
+                    <option value="Major">
+                        Major
+                    </option>
+
+                    <option value="Critical">
+                        Critical
+                    </option>
+
+                </select>
+
+
+                <br>
+                <br>
+
+
+                <label>
+                    Photo of Defect
+                </label>
+
+
+                <input
+                    type="file"
+                    name="defect_photo_{{ loop.index0 }}"
+                    accept="image/*"
+                    capture="environment"
+                >
+
+            </div>
+
+
+        </div>
+
+        {% endfor %}
+
+
+        <!-- =============================================
+             REMARKS
+             ============================================= -->
+
+        <h2>
+            Remarks
+        </h2>
+
+
+        <div class="field">
+
+            <textarea
+                name="remarks"
+                rows="5"
+                placeholder="Enter additional remarks..."
+            ></textarea>
+
+        </div>
+
+
+        <!-- =============================================
+             TEAM LEADER
+             ============================================= -->
+
+        <h2>
+            Supervisor Verification
+        </h2>
+
+
+        <div class="field">
+
+            <label for="team_leader">
+                Supervisor Name
+            </label>
+
+
+            <input
+                type="text"
+                id="supervisor"
+                name="supervisor"
+                placeholder="Enter supervisor name"
+            >
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="submit-button"
+        >
+
+            Submit Inspection
+
+        </button>
+
+
+    </form>
+
+
+</div>
+
+
+<script>
+
+
+    /*
+     * Expand/collapse the "What to check?"
+     * section.
+     */
+
+    const guidanceButtons =
+        document.querySelectorAll(
+            ".guidance-button"
+        );
+
+
+    guidanceButtons.forEach(function(button) {
+
+        button.addEventListener(
+            "click",
+            function() {
+
+                const guidance =
+                    button.nextElementSibling;
+
+
+                if (
+                    guidance.style.display === "block"
+                ) {
+
+                    guidance.style.display =
+                        "none";
+
+                    button.textContent =
+                        "ⓘ What to check?";
+
+                }
+
+                else {
+
+                    guidance.style.display =
+                        "block";
+
+                    button.textContent =
+                        "ⓘ Hide inspection guidance";
+
+                }
+
+            }
+        );
+
+    });
+
+
+    /*
+     * Show/hide defect information.
+     */
+
+    const inspectionItems =
+        document.querySelectorAll(
+            ".inspection-item"
+        );
+
+
+    inspectionItems.forEach(function(item) {
+
+        const radios =
+            item.querySelectorAll(
+                'input[type="radio"]'
+            );
+
+
+        const defectBox =
+            item.querySelector(
+                ".defect-box"
+            );
+
+
+        radios.forEach(function(radio) {
+
+            radio.addEventListener(
+                "change",
+                function() {
+
+                    if (
+                        radio.value === "Defective"
+                        &&
+                        radio.checked
+                    ) {
+
+                        defectBox.style.display =
+                            "block";
+
+                    }
+
+                    else if (radio.checked) {
+
+                        defectBox.style.display =
+                            "none";
+
+                    }
+
+                }
+            );
+
+        });
+
+    });
+
+</script>
+
+
+</body>
+
+</html>

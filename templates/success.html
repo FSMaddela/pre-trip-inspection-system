@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inspection Submitted</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 500px;
+        margin: 40px auto;
+        padding: 20px;
+        background: #f5f5f5;
+    }
+    .container {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        text-align: center;
+    }
+    .status-badge {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 16px;
+        margin-top: 15px;
+    }
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+    .status-verified {
+        background: #d4edda;
+        color: #155724;
+    }
+    .status-correction {
+        background: #f8d7da;
+        color: #721c24;
+    }
+    .info-line {
+        margin: 8px 0;
+        color: #555;
+    }
+    .pulse {
+        animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+    .remarks-box {
+        margin-top: 15px;
+        padding: 12px;
+        background: #f8f8f8;
+        border-radius: 6px;
+        text-align: left;
+        font-size: 14px;
+        display: none;
+    }
+    a.button {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 12px 20px;
+        background: #333;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Inspection Submitted</h1>
+
+    <p class="info-line">Inspection #{{ inspection_id }}</p>
+    <p class="info-line">Vehicle: <strong>{{ plate }}</strong></p>
+    <p class="info-line">Driver: <strong>{{ driver }}</strong></p>
+
+    <div>
+        <span id="status-badge" class="status-badge status-pending pulse">
+            Checking status...
+        </span>
+    </div>
+
+    <p class="info-line" id="supervisor-line" style="display:none;">
+        Reviewed by: <span id="supervisor-name"></span>
+    </p>
+
+    <div class="remarks-box" id="remarks-box">
+        <strong>Supervisor remarks:</strong>
+        <p id="remarks-text"></p>
+    </div>
+
+    <br>
+    <a href="/" class="button">Submit Another Inspection</a>
+</div>
+
+<script>
+    const inspectionId = {{ inspection_id }};
+    const badge = document.getElementById("status-badge");
+    const supervisorLine = document.getElementById("supervisor-line");
+    const supervisorName = document.getElementById("supervisor-name");
+    const remarksBox = document.getElementById("remarks-box");
+    const remarksText = document.getElementById("remarks-text");
+
+    function checkStatus() {
+        fetch("/inspection_status/" + inspectionId)
+            .then(response => response.json())
+            .then(data => {
+
+                if (!data.found) {
+                    badge.textContent = "Inspection not found";
+                    return;
+                }
+
+                if (data.status === "Pending") {
+                    badge.textContent = "PENDING SUPERVISOR REVIEW";
+                    badge.className = "status-badge status-pending pulse";
+                } else if (data.status === "Verified") {
+                    badge.textContent = "VERIFIED";
+                    badge.className = "status-badge status-verified";
+                } else if (data.status === "Requires Correction") {
+                    badge.textContent = "REQUIRES CORRECTION - SEE SUPERVISOR";
+                    badge.className = "status-badge status-correction";
+                } else {
+                    badge.textContent = data.status;
+                    badge.className = "status-badge status-pending";
+                }
+
+                if (data.supervisor_name) {
+                    supervisorLine.style.display = "block";
+                    supervisorName.textContent = data.supervisor_name;
+                }
+
+                if (data.supervisor_remarks) {
+                    remarksBox.style.display = "block";
+                    remarksText.textContent = data.supervisor_remarks;
+                }
+
+                // Keep polling every 6 seconds only while still pending
+                if (data.status === "Pending") {
+                    setTimeout(checkStatus, 6000);
+                }
+            })
+            .catch(error => {
+                badge.textContent = "Connection error, retrying...";
+                setTimeout(checkStatus, 6000);
+            });
+    }
+
+    checkStatus();
+</script>
+
+</body>
+</html>

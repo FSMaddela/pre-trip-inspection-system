@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# SQLite database
+pretrip.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded inspection photos
+uploads/
+
+# VS Code
+.vscode/
+
+# Python cache
+.pytest_cache/

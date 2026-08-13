@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Coca-Cola | Pre-Trip Inspection</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f7f7f7;
+
+            color: #222;
+
+        }
+
+
+        /* ==================================================
+           HEADER
+           Matches the checklist/index header
+           ================================================== */
+
+        .header {
+
+            background: #F40009;
+
+            padding: 22px 32px 24px;
+
+            border-bottom: 6px solid #B90007;
+
+            box-shadow:
+                0 3px 12px
+                rgba(0, 0, 0, 0.12);
+
+        }
+
+
+        .brand {
+
+            color: white;
+
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            font-size: 28px;
+
+            font-style: italic;
+
+            font-weight: 700;
+
+            letter-spacing: -0.5px;
+
+        }
+
+
+        .header p {
+
+            margin: 0;
+
+            font-size: 14px;
+
+            color: white;
+
+            opacity: 0.95;
+
+        }
+
+
+        /* ==================================================
+           MAIN CONTAINER
+           ================================================== */
+
+        .container {
+
+            max-width: 1200px;
+
+            margin: 25px auto;
+
+            padding: 0 20px;
+
+        }
+
+
+        /* ==================================================
+           SUMMARY CARDS
+           ================================================== */
+
+        .summary {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .card {
+
+            background: white;
+
+            border: 1px solid #ddd;
+
+            border-top: 3px solid #F40009;
+
+            border-radius: 8px;
+
+            padding: 20px;
+
+            min-height: 115px;
+
+        }
+
+
+        .card-label {
+
+            font-size: 14px;
+
+            color: #666;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .card-number {
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: #F40009;
+
+        }
+
+
+        .critical-card {
+
+            border-top-color: #b00020;
+
+        }
+
+
+        .critical-card .card-number {
+
+            color: #b00020;
+
+        }
+
+
+        @media (max-width: 950px) {
+
+            .summary {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .summary {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+        /* ==================================================
+           SEARCH
+           ================================================== */
+
+        .search-panel {
+
+            background: white;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            padding: 20px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .search-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                2fr 1fr 1fr auto;
+
+            gap: 10px;
+
+            align-items: end;
+
+        }
+
+
+        .field label {
+
+            display: block;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        input,
+        select {
+
+            width: 100%;
+
+            padding: 10px;
+
+            border: 1px solid #bbb;
+
+            border-radius: 5px;
+
+            font-size: 14px;
+
+        }
+
+
+        input:focus,
+        select:focus {
+
+            outline: none;
+
+            border-color: #F40009;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(244, 0, 9, 0.10);
+
+        }
+
+
+        .button {
+
+            padding: 11px 20px;
+
+            border: none;
+
+            border-radius: 5px;
+
+            background: #333;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+
+        .button:hover {
+
+            opacity: 0.9;
+
+        }
+
+
+        /* ==================================================
+           EXPORT
+           ================================================== */
+
+        .actions {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        /* ==================================================
+           TABLE
+           ================================================== */
+
+        .table-container {
+
+            background: white;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            overflow-x: auto;
+
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+        }
+
+
+        th {
+
+            background: #f1f1f1;
+
+            padding: 14px;
+
+            text-align: left;
+
+            font-size: 13px;
+
+            border-bottom: 1px solid #ddd;
+
+            white-space: nowrap;
+
+        }
+
+
+        td {
+
+            padding: 14px;
+
+            border-bottom: 1px solid #eee;
+
+            font-size: 14px;
+
+        }
+
+
+        tr:last-child td {
+
+            border-bottom: none;
+
+        }
+
+
+        tr:hover {
+
+            background: #fffafa;
+
+        }
+
+
+        /* ==================================================
+           INSPECTION REFERENCE
+           ================================================== */
+
+        .inspection-number {
+
+            font-weight: bold;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .critical-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding: 4px 8px;
+
+            border-radius: 4px;
+
+            background: #fff0f1;
+
+            border: 1px solid #e5a3a7;
+
+            color: #a40018;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+
+        }
+
+
+        .critical-icon {
+
+            font-size: 12px;
+
+        }
+
+
+        /* ==================================================
+           STATUS BADGES
+           ================================================== */
+
+        .status {
+
+            display: inline-block;
+
+            padding: 6px 10px;
+
+            border-radius: 5px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+
+        }
+
+
+        .status.pending {
+
+            background: #fff3cd;
+
+            color: #856404;
+
+        }
+
+
+        .status.verified {
+
+            background: #d1e7dd;
+
+            color: #0f5132;
+
+        }
+
+
+        .status.correction {
+
+            background: #f8d7da;
+
+            color: #842029;
+
+        }
+
+
+        /* ==================================================
+           LINKS
+           ================================================== */
+
+        .view-link {
+
+            color: #F40009;
+
+            font-weight: bold;
+
+            text-decoration: none;
+
+            margin-right: 12px;
+
+        }
+
+
+        .view-link:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        .delete-link {
+
+            color: #b00020;
+
+            font-weight: bold;
+
+            text-decoration: none;
+
+        }
+
+
+        .delete-link:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* ==================================================
+           EMPTY STATE
+           ================================================== */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 40px;
+
+            color: #777;
+
+        }
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ======================================================
+     HEADER
+     ====================================================== -->
+
+<div class="header">
+
+    <div class="brand">
+        COCA-COLA
+    </div>
+
+    <p>
+        Supervisor Dashboard
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- ==================================================
+         SUMMARY
+         ================================================== -->
+
+    <div class="summary">
+
+
+        <div class="card">
+
+            <div class="card-label">
+                Inspections Shown
+            </div>
+
+            <div class="card-number">
+
+                {{ inspections|length }}
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-label">
+                Pending Review
+            </div>
+
+            <div class="card-number">
+
+                {{
+                    inspections
+                    |selectattr("status", "equalto", "Pending")
+                    |list
+                    |length
+                }}
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-label">
+                Verified
+            </div>
+
+            <div class="card-number">
+
+                {{
+                    inspections
+                    |selectattr("status", "equalto", "Verified")
+                    |list
+                    |length
+                }}
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-label">
+                Requires Correction
+            </div>
+
+            <div class="card-number">
+
+                {{
+                    inspections
+                    |selectattr(
+                        "status",
+                        "equalto",
+                        "Requires Correction"
+                    )
+                    |list
+                    |length
+                }}
+
+            </div>
+
+        </div>
+
+
+        <div class="card critical-card">
+
+            <div class="card-label">
+                Critical Defects
+            </div>
+
+            <div class="card-number">
+
+                {{
+                    inspections
+                    |sum(attribute="critical_defect_count")
+                }}
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ==================================================
+         SEARCH
+         ================================================== -->
+
+    <form
+        method="GET"
+        action="/supervisor"
+        class="search-panel"
+    >
+
+        <div class="search-grid">
+
+
+            <div class="field">
+
+                <label>
+                    Search
+                </label>
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ request.args.get('search', '') }}"
+                    placeholder="Plate number or driver name"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Vehicle
+                </label>
+
+                <select name="vehicle">
+
+                    <option value="">
+                        All Vehicles
+                    </option>
+
+
+                    {% for vehicle in vehicles %}
+
+                        <option
+                            value="{{ vehicle.plate_number }}"
+                            {% if request.args.get('vehicle') == vehicle.plate_number %}
+                                selected
+                            {% endif %}
+                        >
+
+                            {{ vehicle.plate_number }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Status
+                </label>
+
+                <select name="status">
+
+                    <option value="">
+                        All Statuses
+                    </option>
+
+
+                    <option
+                        value="Pending"
+                        {% if request.args.get('status') == 'Pending' %}
+                            selected
+                        {% endif %}
+                    >
+
+                        Pending
+
+                    </option>
+
+
+                    <option
+                        value="Verified"
+                        {% if request.args.get('status') == 'Verified' %}
+                            selected
+                        {% endif %}
+                    >
+
+                        Verified
+
+                    </option>
+
+
+                    <option
+                        value="Requires Correction"
+                        {% if request.args.get('status') == 'Requires Correction' %}
+                            selected
+                        {% endif %}
+                    >
+
+                        Requires Correction
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div>
+
+                <button
+                    type="submit"
+                    class="button"
+                >
+
+                    Search
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </form>
+
+
+    <!-- ==================================================
+         EXPORT
+         ================================================== -->
+
+    <div class="actions">
+
+        <a
+            href="/supervisor/export"
+            class="button"
+            style="text-decoration:none;"
+        >
+
+            Export to Excel
+
+        </a>
+
+    </div>
+
+
+    <!-- ==================================================
+         INSPECTIONS TABLE
+         ================================================== -->
+
+    <div class="table-container">
+
+
+        {% if inspections %}
+
+
+        <table>
+
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Inspection
+                    </th>
+
+                    <th>
+                        Vehicle
+                    </th>
+
+                    <th>
+                        Driver
+                    </th>
+
+                    <th>
+                        Date
+                    </th>
+
+                    <th>
+                        Team Leader
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th>
+                        Reviewed By
+                    </th>
+
+                    <th>
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+                {% for inspection in inspections %}
+
+
+                <tr>
+
+
+                    <td>
+
+                        <div class="inspection-number">
+
+                            #{{ inspection.id }}
+
+                        </div>
+
+
+                        {% if inspection.critical_defect_count > 0 %}
+
+                            <span class="critical-badge">
+
+                                <span class="critical-icon">
+                                    ⚠
+                                </span>
+
+                                {{ inspection.critical_defect_count }}
+
+                                {% if inspection.critical_defect_count == 1 %}
+
+                                    Critical Defect
+
+                                {% else %}
+
+                                    Critical Defects
+
+                                {% endif %}
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <strong>
+                            {{ inspection.plate_number }}
+                        </strong>
+
+                    </td>
+
+
+                    <td>
+
+                        {{ inspection.driver_name }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ inspection.inspection_date }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ inspection.team_leader or "—" }}
+
+                    </td>
+
+
+                    <td>
+
+
+                        {% if inspection.status == "Verified" %}
+
+                            <span class="status verified">
+
+                                ✓ Verified
+
+                            </span>
+
+
+                        {% elif inspection.status == "Requires Correction" %}
+
+                            <span class="status correction">
+
+                                ⚠ Requires Correction
+
+                            </span>
+
+
+                        {% else %}
+
+                            <span class="status pending">
+
+                                ● Pending
+
+                            </span>
+
+                        {% endif %}
+
+
+                    </td>
+
+
+                    <td>
+
+                        {{ inspection.supervisor_name or "—" }}
+
+                    </td>
+
+
+                    <td>
+
+                        <a
+                            class="view-link"
+                            href="/supervisor/inspection/{{ inspection.id }}"
+                        >
+
+                            View
+
+                        </a>
+
+
+                        <a
+                            class="delete-link"
+                            href="/supervisor/delete/{{ inspection.id }}"
+                            onclick="return confirm(
+                                'Delete this inspection?'
+                            );"
+                        >
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+
+                </tr>
+
+
+                {% endfor %}
+
+
+            </tbody>
+
+
+        </table>
+
+
+        {% else %}
+
+
+            <div class="empty">
+
+                No inspections found.
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
